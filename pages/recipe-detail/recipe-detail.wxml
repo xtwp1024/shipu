@@ -1,0 +1,114 @@
+<view class="detail-container">
+  <view class="recipe-image">
+    <view class="image-placeholder">
+      <text class="placeholder-icon">{{getMealIcon(recipe.mealType)}}</text>
+    </view>
+    <view class="meal-badge" wx:if="{{recipe.mealType}}">
+      {{getMealTitle(recipe.mealType)}}
+    </view>
+  </view>
+
+  <view class="recipe-header">
+    <text class="recipe-name">{{recipe.name}}</text>
+    <text class="recipe-desc">{{recipe.description}}</text>
+  </view>
+
+  <view class="nutrition-section">
+    <view class="section-title">
+      <text class="title-icon">📊</text>
+      <text class="title-text">营养信息</text>
+    </view>
+    <view class="nutrition-grid">
+      <view class="nutrition-item">
+        <view class="nutrition-value">{{recipe.calories}}</view>
+        <view class="nutrition-label">千卡</view>
+        <view class="nutrition-bar">
+          <view class="bar-fill" style="width: {{getNutritionPercent(recipe.calories, 'calories')}}%; background: #ff6b35;"></view>
+        </view>
+      </view>
+      <view class="nutrition-item">
+        <view class="nutrition-value">{{recipe.protein}}g</view>
+        <view class="nutrition-label">蛋白质</view>
+        <view class="nutrition-bar">
+          <view class="bar-fill" style="width: {{getNutritionPercent(recipe.protein, 'protein')}}%; background: #43a047;"></view>
+        </view>
+      </view>
+      <view class="nutrition-item">
+        <view class="nutrition-value">{{recipe.carbs}}g</view>
+        <view class="nutrition-label">碳水化合物</view>
+        <view class="nutrition-bar">
+          <view class="bar-fill" style="width: {{getNutritionPercent(recipe.carbs, 'carbs')}}%; background: #2196f3;"></view>
+        </view>
+      </view>
+      <view class="nutrition-item">
+        <view class="nutrition-value">{{recipe.fat}}g</view>
+        <view class="nutrition-label">脂肪</view>
+        <view class="nutrition-bar">
+          <view class="bar-fill" style="width: {{getNutritionPercent(recipe.fat, 'fat')}}%; background: #ff9800;"></view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="ingredients-section">
+    <view class="section-title">
+      <text class="title-icon">🥗</text>
+      <text class="title-text">食材清单</text>
+    </view>
+    <view class="ingredients-list">
+      <view class="ingredient-item" wx:for="{{recipe.ingredients}}" wx:key="*this">
+        <view class="ingredient-dot"></view>
+        <text class="ingredient-text">{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="tips-section">
+    <view class="section-title">
+      <text class="title-icon">💡</text>
+      <text class="title-text">温馨提示</text>
+    </view>
+    <view class="tips-content">
+      <view class="tip-item">
+        <text class="tip-icon">•</text>
+        <text class="tip-text">菜谱中的食材用量仅供参考，可根据个人口味和实际需求进行调整。</text>
+      </view>
+      <view class="tip-item">
+        <text class="tip-icon">•</text>
+        <text class="tip-text">建议选择新鲜的食材，以保证最佳的口感和营养价值。</text>
+      </view>
+      <view class="tip-item">
+        <text class="tip-icon">•</text>
+        <text class="tip-text">烹饪时请注意火候控制，避免过度烹饪导致营养流失。</text>
+      </view>
+      <view class="tip-item">
+        <text class="tip-icon">•</text>
+        <text class="tip-text">如有特殊饮食需求或过敏史，请谨慎选择食材。</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="coming-soon-section" wx:if="{{!hasSteps && !hasDetailedNutrients}}">
+    <view class="coming-soon-content">
+      <text class="coming-icon">🚧</text>
+      <text class="coming-title">更多功能开发中</text>
+      <text class="coming-desc">烹饪步骤、详细营养成分等功能</text>
+      <text class="coming-desc">即将上线，敬请期待！</text>
+    </view>
+  </view>
+
+  <view class="action-footer safe-area-bottom">
+    <button class="action-btn favorite-btn" bindtap="onFavorite">
+      <text class="btn-icon">❤️</text>
+      <text class="btn-text">收藏</text>
+    </button>
+    <button class="action-btn share-btn" bindtap="onShare">
+      <text class="btn-icon">📤</text>
+      <text class="btn-text">分享</text>
+    </button>
+    <button class="action-btn primary-btn" bindtap="onAddToPlan">
+      <text class="btn-icon">📅</text>
+      <text class="btn-text">加入计划</text>
+    </button>
+  </view>
+</view>

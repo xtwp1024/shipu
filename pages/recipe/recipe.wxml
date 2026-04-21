@@ -1,0 +1,119 @@
+<view class="recipe-container">
+  <view class="search-section">
+    <view class="search-box">
+      <text class="search-icon">🔍</text>
+      <input 
+        class="search-input" 
+        type="text" 
+        placeholder="搜索菜谱、食材..." 
+        value="{{searchKeyword}}"
+        bindinput="onSearchInput"
+        confirm-type="search"
+        bindconfirm="onSearch"
+      />
+      <text class="clear-icon" wx:if="{{searchKeyword}}" bindtap="onClearSearch">✕</text>
+    </view>
+  </view>
+
+  <view class="filter-section">
+    <scroll-view class="filter-scroll" scroll-x>
+      <view class="filter-list">
+        <view 
+          class="filter-item {{selectedMeal === 'all' ? 'active' : ''}}"
+          bindtap="onSelectMeal"
+          data-meal="all"
+        >
+          全部
+        </view>
+        <view 
+          class="filter-item {{selectedMeal === 'breakfast' ? 'active' : ''}}"
+          bindtap="onSelectMeal"
+          data-meal="breakfast"
+        >
+          早餐
+        </view>
+        <view 
+          class="filter-item {{selectedMeal === 'lunch' ? 'active' : ''}}"
+          bindtap="onSelectMeal"
+          data-meal="lunch"
+        >
+          午餐
+        </view>
+        <view 
+          class="filter-item {{selectedMeal === 'dinner' ? 'active' : ''}}"
+          bindtap="onSelectMeal"
+          data-meal="dinner"
+        >
+          晚餐
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <view class="user-type-section" wx:if="{{userType}}">
+    <view class="type-badge">
+      <text class="type-icon">{{getTypeIcon(userType)}}</text>
+      <text class="type-name">{{userTypeName}}</text>
+    </view>
+    <text class="type-desc">为您推荐的专属菜谱</text>
+    <text class="change-text" bindtap="onChangeType">切换</text>
+  </view>
+
+  <view class="recipe-list" wx:if="{{recipeList && recipeList.length > 0}}">
+    <view 
+      class="recipe-card" 
+      wx:for="{{recipeList}}" 
+      wx:key="id"
+      bindtap="onViewRecipe"
+      data-recipe="{{item}}"
+    >
+      <view class="recipe-image">
+        <view class="image-placeholder">
+          <text class="placeholder-icon">{{getMealIcon(item.mealType)}}</text>
+        </view>
+        <view class="meal-badge {{item.mealType}}">
+          {{getMealTitle(item.mealType)}}
+        </view>
+      </view>
+      <view class="recipe-content">
+        <text class="recipe-name">{{item.name}}</text>
+        <text class="recipe-desc">{{item.description}}</text>
+        <view class="recipe-info">
+          <view class="info-item">
+            <text class="info-icon">🔥</text>
+            <text class="info-text">{{item.calories}} 千卡</text>
+          </view>
+          <view class="info-item">
+            <text class="info-icon">💪</text>
+            <text class="info-text">{{item.protein}}g 蛋白质</text>
+          </view>
+          <view class="info-item">
+            <text class="info-icon">🍚</text>
+            <text class="info-text">{{item.carbs}}g 碳水</text>
+          </view>
+        </view>
+        <view class="ingredients-tags" wx:if="{{item.ingredients && item.ingredients.length > 0}}">
+          <text 
+            class="ingredient-tag" 
+            wx:for="{{item.ingredients}}" 
+            wx:for-item="ing" 
+            wx:key="*this"
+            wx:if="{{index < 3}}"
+          >
+            {{ing.split(' ')[0]}}
+          </text>
+          <text class="ingredient-tag" wx:if="{{item.ingredients.length > 3}}">
+            +{{item.ingredients.length - 3}}
+          </text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:if="{{!recipeList || recipeList.length === 0}}">
+    <view class="empty-icon">🍳</view>
+    <text class="empty-title">{{isLoggedIn ? '暂无相关菜谱' : '登录后查看专属菜谱'}}</text>
+    <text class="empty-desc">{{isLoggedIn ? '试试其他关键词搜索' : '登录后为您智能推荐适合的菜谱'}}</text>
+    <button class="action-btn" wx:if="{{!isLoggedIn}}" bindtap="onLogin">立即登录</button>
+  </view>
+</view>

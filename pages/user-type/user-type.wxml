@@ -1,0 +1,83 @@
+<view class="user-type-container">
+  <view class="header-section">
+    <view class="header-icon">🍽️</view>
+    <text class="header-title">选择您的人群类型</text>
+    <text class="header-subtitle">我们将为您智能调配专属的一周菜谱</text>
+  </view>
+
+  <view class="type-list">
+    <view 
+      wx:for="{{userTypes}}" 
+      wx:key="id" 
+      class="type-item {{selectedType === item.id ? 'selected' : ''}}"
+      bindtap="onSelectType"
+      data-type="{{item.id}}"
+    >
+      <view class="type-icon" style="background-color: {{item.color}}20;">
+        <text class="icon-text">{{getTypeIcon(item.id)}}</text>
+      </view>
+      <view class="type-info">
+        <text class="type-name">{{item.name}}</text>
+        <text class="type-desc">{{item.description}}</text>
+        <view class="type-tags">
+          <text 
+            wx:for="{{item.tags}}" 
+            wx:for-item="tag" 
+            wx:key="*this" 
+            class="tag"
+            style="background-color: {{item.color}}15; color: {{item.color}};"
+          >
+            {{tag}}
+          </text>
+        </view>
+      </view>
+      <view class="type-check" wx:if="{{selectedType === item.id}}">
+        <text class="check-icon">✓</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="guideline-section" wx:if="{{selectedType}}">
+    <view class="guideline-header">
+      <text class="guideline-title">📋 食用指南</text>
+    </view>
+    <view class="guideline-content">
+      <view class="guideline-item">
+        <text class="guideline-label">热量摄入</text>
+        <text class="guideline-value">{{currentGuidelines.calories}}</text>
+      </view>
+      <view class="guideline-item">
+        <text class="guideline-label">蛋白质</text>
+        <text class="guideline-value">{{currentGuidelines.protein}}</text>
+      </view>
+      <view class="guideline-item">
+        <text class="guideline-label">碳水化合物</text>
+        <text class="guideline-value">{{currentGuidelines.carbs}}</text>
+      </view>
+      <view class="guideline-item">
+        <text class="guideline-label">脂肪</text>
+        <text class="guideline-value">{{currentGuidelines.fat}}</text>
+      </view>
+    </view>
+    <view class="tips-section">
+      <text class="tips-title">💡 温馨提示</text>
+      <view class="tips-list">
+        <view class="tip-item" wx:for="{{currentGuidelines.tips}}" wx:key="*this">
+          <text class="tip-dot">•</text>
+          <text class="tip-text">{{item}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="footer-section safe-area-bottom">
+    <button 
+      class="confirm-btn btn btn-primary {{!selectedType ? 'disabled' : ''}}" 
+      bindtap="onConfirm"
+      disabled="{{!selectedType}}"
+    >
+      开始生成一周菜谱
+    </button>
+    <text class="skip-text" bindtap="onSkip">跳过，稍后设置</text>
+  </view>
+</view>
